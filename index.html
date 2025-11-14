@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>❤ Helin ❤</title>
+<style>
+body {
+    margin:0; padding:0; overflow:hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #001f4d, #003366, #004080);
+    color:white; text-align:center;
+}
+#acilis {
+    position:fixed; top:0; left:0;
+    width:100%; height:100vh;
+    background: radial-gradient(circle, #001f4d 0%, #000 100%);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    z-index:999;
+}
+button {
+    padding:15px 25px; margin:10px; border:none; border-radius:12px;
+    font-size:20px; cursor:pointer; background:#004080; color:white;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2); transition: transform 0.2s;
+}
+button:hover {transform: scale(1.1);}
+#icerik {display:none; position:relative;}
+#surprizz {
+    position:fixed; top:10%; left:50%; transform:translate(-50%,0);
+    font-size:48px; font-weight:bold; color:#ff99cc;
+    text-shadow:2px 2px 10px #000; opacity:0; transition: opacity 2s;
+}
+#fotoContainer {
+    position:fixed;
+    top:50%;
+    left:0;
+    width:100%;
+    height:300px;
+    pointer-events:none;
+}
+.foto {
+    position:absolute;
+    top:0;
+    width:300px;
+    height:300px;
+    object-fit:cover;
+    transform: translateX(100vw);
+    transition: transform 8s linear;
+}
+.kalp {font-size:45px; animation:zipla 1.5s infinite; margin-top:20px;}
+@keyframes zipla {0%{transform:translateY(0);}50%{transform:translateY(-20px);}100%{transform:translateY(0);}}
+.rain {position:fixed; top:-10px; font-size:24px; animation:yag linear infinite; opacity:0.9; pointer-events:none;}
+@keyframes yag {0%{transform:translateY(-10px);}100%{transform:translateY(110vh);}}
+#mesajKutusu {
+    position: fixed; top:20%; left:50%; transform:translate(-50%,0); 
+    background: rgba(0,0,50,0.85); color:#ff99cc; 
+    padding:25px 40px; border-radius:20px; font-size:28px; font-weight:bold; 
+    display:none; box-shadow:0 0 20px rgba(0,0,0,0.7); text-align:center;
+    opacity:0; transition: opacity 3s ease-in;
+}
+</style>
+</head>
+<body>
+
+<div id="acilis">
+    <h2>💖 Sürpriz’e hazır mısın? 💖</h2>
+    <div>
+        <button class="secim1">Evet</button>
+        <button class="secim1">Evet</button>
+    </div>
+</div>
+
+<div id="icerik">
+    <div id="surprizz">SÜPRİZZ</div>
+    <div id="fotoContainer">
+        <img class="foto" src="helin1.jpg" alt="Helin">
+        <img class="foto" src="helin2.jpg" alt="Helin">
+        <img class="foto" src="helin3.jpg" alt="Helin">
+        <img class="foto" src="helin4.jpg" alt="Helin">
+        <img class="foto" src="helin5.jpg" alt="Helin">
+    </div>
+    <div class="kalp">❤️ 🧡 💛 💚 💙 💜</div>
+    <div id="mesajKutusu">Seni çok seviyorum HELOŞUM ❤️</div>
+</div>
+
+<!-- Müzik ekleme -->
+<audio id="arkaplanMuzik" loop>
+    <source src="muzik.mp3" type="audio/mpeg">
+    Tarayıcınız audio elementini desteklemiyor.
+</audio>
+
+<script>
+// Rengarenk kalpler yağmuru
+const renkler=["red","orange","yellow","lime","cyan","blue","purple","magenta","pink"];
+for(let i=0;i<80;i++){
+    let kalp=document.createElement("div");
+    kalp.className="rain";
+    kalp.innerHTML="❤️";
+    kalp.style.left=Math.random()*100+"vw";
+    kalp.style.color=renkler[Math.floor(Math.random()*renkler.length)];
+    kalp.style.animationDuration=(3+Math.random()*4)+"s";
+    kalp.style.fontSize=(20+Math.random()*25)+"px";
+    document.body.appendChild(kalp);
+}
+
+// Açılış butonları
+const acilis = document.getElementById("acilis");
+const secim1Btns = document.querySelectorAll(".secim1");
+const muzik = document.getElementById("arkaplanMuzik");
+
+secim1Btns.forEach(b => b.addEventListener("click",()=>{
+    acilis.innerHTML = '<h2>💖 Emin misin? 💖</h2><div><button class="secim2">Evet</button><button class="secim2">Evet</button></div>';
+    const secim2Btns = document.querySelectorAll(".secim2");
+    secim2Btns.forEach(b2 => b2.addEventListener("click", ()=>{
+        acilis.style.display="none";
+        document.getElementById("icerik").style.display="block";
+
+        // Müzik çalma
+        muzik.play().catch(() => { console.log("Müzik başlatılamadı, kullanıcı etkileşimi gerekli."); });
+
+        // SÜPRİZZ yazısını fade-in
+        const surprizz = document.getElementById("surprizz");
+        setTimeout(()=>{surprizz.style.opacity=1;},500);
+
+        // Fotoğraflar sağdan sola kayma
+        const fotos = document.querySelectorAll(".foto");
+        let fotoIdx=0;
+        setInterval(()=>{
+            const foto = fotos[fotoIdx];
+            foto.style.transform = "translateX(-100vw)";
+            setTimeout(()=>{ foto.style.transform = "translateX(100vw)"; }, 8000);
+            fotoIdx = (fotoIdx + 1) % fotos.length;
+        }, 4000);
+
+        // Mesaj göster (fade-in)
+        setTimeout(()=>{
+            const mesaj = document.getElementById("mesajKutusu");
+            mesaj.style.display="block";
+            setTimeout(()=>{mesaj.style.opacity=1;},100);
+
+            const altMesaj = document.createElement("div");
+            altMesaj.innerText = "Yıl dönümümüz kutlu olsun 🎉";
+            altMesaj.style.marginTop = "15px";
+            altMesaj.style.fontSize = "24px";
+            altMesaj.style.fontWeight = "bold";
+            altMesaj.style.color = "#ff66b2";
+            altMesaj.style.textShadow = "2px 2px 5px #000";
+            mesaj.appendChild(altMesaj);
+        }, fotos.length*4000 + 2000);
+    }));
+}));
+</script>
+
+</body>
+</html>
